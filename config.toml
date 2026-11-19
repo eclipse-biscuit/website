@@ -24,6 +24,7 @@ include_description = false
 include_content = true
 [markdown.highlighting]
 theme = "material-theme-ocean"
+extra_grammars = ["grammars/biscuit.tmLanguage.json"]
 
 [extra]
 author = "Geoffroy Couprie"
