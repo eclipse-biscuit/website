@@ -18,15 +18,15 @@
   {% if section.description %}
     {% set description = section.description %}
   {% else %}
-    {% set description = config.description %}
+    {% set description = config.description or "" %}
   {% endif %}
   
-  {{ macros_head::seo(title=title, title_addition=title_addition, description=description) }}
+  {{<seo title={title} title_addition={title_addition} description={description} />}}
 {% endblock seo %}
 
 {% block body %}
-  {% if section.extra.class %}
-    {% set page_class = section.extra.class %}
+  {% if section.extra?.class %}
+    {% set page_class = section.extra?.class %}
   {% else %}
     {% set page_class = "page list" %}
   {% endif %}

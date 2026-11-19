@@ -1,5 +1,5 @@
-{% macro docs_toc(page) %}
-  {% if page.extra.toc %}
+{% component docs_toc(page) %}
+  {% if page.extra?.toc %}
   <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
   	<div class="page-links">
   			<h3>On this page</h3>
@@ -20,4 +20,4 @@
   	</div>
   </nav>
   {% endif %}
-{% endmacro %}
+{% endcomponent %}

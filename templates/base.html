@@ -1,33 +1,22 @@
-{%- import 'macros/head.html' as macros_head -%}
-{% import 'macros/math.html' as macros_math -%}
-{% import 'macros/header.html' as macros_header -%}
-{% import 'macros/footer.html' as macros_footer -%}
-{% import 'macros/javascript.html' as macros_js -%}
-{% import 'macros/page-publish-metadata.html' as macros_publish -%}
-{% import 'macros/section-navigation.html' as macros_section_nav -%}
-{% import 'macros/docs-sidebar.html' as macros_sidebar -%}
-{% import 'macros/docs-edit-page.html' as macros_edit_page -%}
-{% import 'macros/docs-navigation.html' as macros_navigation -%}
-{% import 'macros/docs-toc.html' as macros_toc -%}
 <!DOCTYPE html>
-<html lang="{{ config.extra.language_code | default(value="en-US") }}">
+<html lang="{{ config.extra?.language_code | default(value="en-US") }}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="x-ua-compatible" content="ie=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-{{ macros_head::resource() }}
-{{ macros_head::stylesheet() }}
+{{<resource />}}
+{{<stylesheet />}}
 
 {% block seo %}
-  {% if config.extra.title_separator %}
-    {% set title_separator = " " ~ config.extra.title_separator ~ " " %}
+  {% if config.extra?.title_separator %}
+    {% set title_separator = " " ~ config.extra?.title_separator ~ " " %}
   {% else %}
     {% set title_separator = " | " %}
   {% endif %}
 {% endblock seo %}
 
-{{ macros_head::favicons() }}
-{% block math %}{{ macros_math::math() }}{% endblock math %}
+{{<favicons />}}
+{% block math %}{{<math />}}{% endblock math %}
 <script type="module" src="/index.js"></script>
 {% block rss %}
   <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path="blog/atom.xml", trailing_slash=false) }}">
@@ -42,15 +31,15 @@
 {% block body %}{% set page_class="home" %}{% endblock body %}
 <body class="{{ page_class }}">
   {% block header %}
-    {{ macros_header::header(current_section="/") }}
+    {{<header current_section="/" />}}
   {% endblock header %}
 
   {% block content %}{% endblock content %}
 
   {% block footer %}
-    {{ macros_footer::footer() }}
+    {{<footer />}}
   {% endblock footer %}
 
-  {{ macros_js::javascript() }}  
+  {{<javascript />}}  
 </body>
 </html>

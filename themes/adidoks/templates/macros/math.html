@@ -1,6 +1,6 @@
-{% macro math() %}
-  {% if page.extra.math or section.extra.math or config.extra.math %}
-    {% if config.extra.library and config.extra.library == "mathjax" %}
+{% component math(@config, @page = none, @section = none) %}
+  {% if page?.extra?.math or section?.extra?.math or config.extra?.math %}
+    {% if config.extra?.library and config.extra?.library == "mathjax" %}
       <script>
       // https://mathjax.github.io/MathJax-demos-web/convert-configuration/convert-configuration.html
       window.MathJax = {
@@ -23,4 +23,4 @@
       <script defer src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/contrib/auto-render.min.js" integrity="sha384-kWPLUVMOks5AQFrykwIup5lo0m3iMkkHrD0uJ4H5cjeGihAutqP0yW0J6dpFiVkI" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
     {% endif %}
   {% endif %}
-{% endmacro %}
+{% endcomponent %}

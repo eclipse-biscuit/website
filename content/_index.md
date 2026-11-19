@@ -43,7 +43,7 @@ content = 'Eclipse Biscuit is available in Rust, Haskell, Go, Java, JS (node & b
 <h2>See it live</h2>
 <p>Test authorization policies in Datalog:</p>
 <div class="text-left">
-{% datalog() %}
+{% <datalog> %}
 // we receive a request to read "admin.doc"
 // The request contains a token with the following content
 user(1234);
@@ -67,7 +67,7 @@ allow if
   operation($op),
   right($user_id, $res, $op);
 
-{% end %}
+{% </datalog> %}
 </div>
 
 <div class="container">

@@ -13,7 +13,7 @@
 {% endblock body %}
 
 {% block header %}
-  {{ macros_header::header(current_section=current_section)}}
+  {{<header current_section={current_section} />}}
 {% endblock header %}
 
 {% block content %}
@@ -24,9 +24,9 @@
         <article>
           <div class="blog-header">
             <h1>{{ page.title }}</h1>
-            {{ macros_publish::page_publish_metadata(page=page) }}
+            {{<page_publish_metadata page={page} />}}
           </div>
-          {% if page.extra.lead %}<p class="lead">{{ page.extra.lead | safe }}</p>{% endif %}
+          {% if page.extra?.lead %}<p class="lead">{{ page.extra?.lead | safe }}</p>{% endif %}
           {{ page.content | safe }}
         </article>
       </div>

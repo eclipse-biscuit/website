@@ -1,6 +1,7 @@
 +++
 title = "Authors"
 description = "The authors of the blog articles."
+render = false
 draft = false
 
 # If add a new author page in this section, please add a new item,

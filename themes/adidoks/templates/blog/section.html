@@ -7,7 +7,7 @@
 {% block header %}
   {# This value is matched by the config.extra.menu.main->section #}
   {% set current_section = "blog" %}
-  {{ macros_header::header(current_section=current_section)}}
+  {{<header current_section={current_section} />}}
 {% endblock header %}
 
 {% block content %}
@@ -22,14 +22,14 @@
             <div class="card">
               <div class="card-body">
                 <h2 class="h3"><a class="stretched-link text-body" href="{{ page.permalink }}">{{ page.title }}</a></h2>
-                {% if page.extra.lead %}
-                  <p class="lead">{{ page.extra.lead | safe }}</p>{% elif page.description %}<p class="lead">{{ page.description | safe }}</p>{% endif %}
-                {{ macros_publish::page_publish_metadata(page=page) }}
+                {% if page.extra?.lead %}
+                  <p class="lead">{{ page.extra?.lead | safe }}</p>{% elif page.description %}<p class="lead">{{ page.description | safe }}</p>{% endif %}
+                {{<page_publish_metadata page={page} />}}
               </div>
             </div>
             {% endfor %}
             {% if paginator.previous or paginator.next %}
-              {{ macros_section_nav::navigation(paginator=paginator) }}
+              {{<navigation paginator={paginator} />}}
             {% endif %}
           </div>
         </article>

@@ -1,0 +1,20 @@
+{% component authorizer() %}
+<div style="text-align:left">
+<bc-authorizer-example code='{{ body | trim(pat="\n") | replace(from="\n", to="&#10;") | safe }}'>
+</bc-authorizer-example>
+</div>
+{% endcomponent %}
+
+{% component datalog() %}
+<div style="text-align:left">
+<bc-datalog-playground code="{{ body | trim(pat="\n") | escape_html | replace(from="\n", to="&#10;") | safe }}">
+</bc-datalog-playground>
+</div>
+{% endcomponent %}
+
+{% component display() %}
+<div style="text-align:left">
+<bc-datalog-editor datalog="{{ body | trim(pat="\n") | escape_html | replace(from="\n", to="&#10;") | safe }}" readonly>
+</bc-datalog-editor>
+</div>
+{% endcomponent %}
