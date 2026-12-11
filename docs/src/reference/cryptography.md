@@ -5,7 +5,7 @@ Eclipse Biscuit uses public key cryptography to build its tokens: the private ke
 required to create a token, and must be kept safe. The public key can be
 distributed, and is needed to verify a token.
 
-Specifically, it uses either the [Ed25519 algorithm](https://en.wikipedia.org/wiki/EdDSA) or [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) with the [P256-curve](https://neuromancer.sk/std/secg/secp256r1)
+Specifically, it uses either the [Ed25519 algorithm](https://en.wikipedia.org/wiki/EdDSA) or [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) with the [P-256 curve](https://neuromancer.sk/std/secg/secp256r1) (using SHA-256) or the [P-384 curve](https://neuromancer.sk/std/secg/secp384r1) (using SHA-384).
 
 A public key signature proves that the signed data has not been modified.
 So how does Eclipse Biscuit implement attenuation, where a new valid token can be
