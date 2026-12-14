@@ -11,9 +11,12 @@ Those components can be used directly on [the tooling page of biscuitsec.org](ht
 
 The web components are distributed through npm and can be bundled along with your frontend code.
 
-⚠️  The components rely on web assembly resources that need to be served under `/assets`.
+⚠️  The components load their web assembly files (`web-tree-sitter.wasm`, `tree-sitter-biscuit.wasm`
+and `biscuit_bg.wasm`) relative to their own modules, with `new URL("…", import.meta.url)`. Use a
+bundler that handles this pattern (Vite, webpack 5, Parcel), or a plugin: with rollup,
+[`@web/rollup-plugin-import-meta-assets`](https://www.npmjs.com/package/@web/rollup-plugin-import-meta-assets).
 
-Here is an example of a [rollup]() configuration that will generate a bundle under the `dist` folder.
+Here is an example of a [rollup](https://rollupjs.org) configuration that will generate a bundle under the `dist` folder.
 
 
 <details>
@@ -32,14 +35,13 @@ Here is an example of a [rollup]() configuration that will generate a bundle und
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@biscuit-auth/web-components": "0.6.0"
+    "@biscuit-auth/web-components": "0.8.0"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^21.0.1",
     "@rollup/plugin-node-resolve": "^13.0.6",
     "@web/rollup-plugin-import-meta-assets": "^1.0.7",
-    "rollup": "^2.60.0",
-    "rollup-plugin-copy": "^3.4.0"
+    "rollup": "^2.60.0"
   }
 }
 ```
@@ -51,7 +53,6 @@ Here is an example of a [rollup]() configuration that will generate a bundle und
 ```javascript
 import nodeResolve from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
-import copy from 'rollup-plugin-copy';
 import { importMetaAssets } from '@web/rollup-plugin-import-meta-assets';
 
 const sourceDir = 'src';
@@ -67,11 +68,6 @@ export default {
     nodeResolve({ browser: true }),
     commonjs({
       include: 'node_modules/**'
-    }),
-    copy({
-      targets: [
-        { src: "node_modules/@biscuit-auth/web-components/dist/assets/*", dest: "dist/assets" }
-      ],
     }),
     importMetaAssets()
   ]
@@ -150,8 +146,8 @@ private key.
 
 When used without any attributes, it will provide an empty text input, where you can type in datalog code, and a private key input used to sign the token.
 
-The private key input lets you paste an existing key or generate a random one.
-It will also display the corresponding public key.
+The private key input lets you paste an existing key or generate a random one
+(Ed25519, ECDSA P-256 or ECDSA P-384). It will also display the corresponding public key.
 
 ```html
 <bc-token-generator></bc-token-generator>

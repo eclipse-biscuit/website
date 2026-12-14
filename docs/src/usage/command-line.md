@@ -47,7 +47,7 @@ $ biscuit keypair --from-file private-key-file --only-public-key > public-key-fi
 #### Choose the algorithm and format
 
 ```
-# custom algorithm (default is ed25519)
+# custom algorithm: ed25519 (default), secp256r1 or secp384r1
 $ biscuit keypair  --key-algorithm secp256r1
 > Generating a new random keypair
 > Private key: secp256r1-private/189ce3147fe28b8875ae5478ecc514cfd6ab3fd020fcd2386432e93150f0e6eb
@@ -131,8 +131,71 @@ $ biscuit inspect --raw-input biscuit-file.bc \
 > ==========
 >
 > ✅ Public key check succeeded 🔑
-> ✅ Authorizer check succeeded 🛡️
+> ✅ Authorizer check succeeded 🛡️ (11μs, 0 iterations, 1 steps)
 > Matched allow policy: allow if right("file1")
+```
+
+### Configure authorization limits
+
+Datalog evaluation is bounded, to protect against denial of service. The limits can be set with
+`--max-facts`, `--max-iterations`, `--max-steps` and `--max-time`:
+
+```
+$ biscuit inspect --raw-input biscuit-file.bc \
+   --public-key-file public-key-file \
+   --authorize-with 'allow if right("file1");' \
+   --max-steps 500 \
+   --max-time 5ms
+```
+
+### JSON output
+
+`inspect` and `inspect-snapshot` can print their results as JSON with `--json`, for use in scripts.
+
+```
+$ biscuit inspect --raw-input biscuit-file.bc \
+   --public-key-file public-key-file \
+   --authorize-with 'deny if true;' \
+   --json
+> {
+>   "token": {
+>     "sealed": false,
+>     "root_key_id": null,
+>     "blocks": [
+>       {
+>         "version": 3,
+>         "code": "right(\"file1\");\n",
+>         "external_key": null,
+>         "revocation_id": "d241c13c809a7a885ad3779fd87204fdae84852798b44eba0be720b7a8605ec7f9a58798ec675bc2fbe685145f930c23d0fefe052823d3ed91299f609e8dae02"
+>       }
+>     ]
+>   },
+>   "signatures_check": true,
+>   "auth": {
+>     "policies": [
+>       "deny if true"
+>     ],
+>     "result": {
+>       "error": {
+>         "type": "failed_logic",
+>         "value": {
+>           "type": "unauthorized",
+>           "value": {
+>             "policy": {
+>               "type": "deny",
+>               "value": 0
+>             },
+>             "checks": []
+>           }
+>         }
+>       }
+>     },
+>     "iterations": 0,
+>     "steps": 0,
+>     "elapsed_micros": 15
+>   },
+>   "query": null
+> }
 ```
 
 ## Generate a snapshot
@@ -147,7 +210,7 @@ $ biscuit inspect --raw-input biscuit-file.bc \
    --dump-snapshot-to snapshot-file
 > Open biscuit
 > Authority block:
-> == Datalog ==
+> == Datalog v3.0 ==
 > right("file1");
 >
 > == Revocation id ==
@@ -156,7 +219,7 @@ $ biscuit inspect --raw-input biscuit-file.bc \
 > ==========
 >
 > ✅ Public key check succeeded 🔑
-> ✅ Authorizer check succeeded 🛡️
+> ✅ Authorizer check succeeded 🛡️ (11μs, 0 iterations, 1 steps)
 > Matched allow policy: allow if right("file1")
 ```
 
@@ -181,29 +244,26 @@ $ biscuit seal --raw-input biscuit-file.bc
 
 ## Inspect a snapshot
 
-`inspect-snapshot` displays the contents of a snapshot (facts, rules, checks, policies), as well as how much time has been spent evaluating datalog.
-
-The authorization process can be resumed with `--authorize-interactive`, `--authorize-with`, or `--authorize-with-file`.
+`inspect-snapshot` displays the contents of a snapshot (facts, rules, checks, policies), as well as how much time and how many steps have been spent evaluating datalog. It then runs the authorization process again from the snapshot contents.
 
 The authorizer can be queried with `--query` or `--query-all`
 
 ```
 $ biscuit inspect-snapshot snapshot-file \
-    --authorize-with "" \
     --query 'data($file) <- right($file)'
 // Facts:
 // origin: 0
 right("file1");
 // origin: authorizer
-time(2023-11-17T13:59:04Z);
+time(2026-12-11T00:29:04Z);
 
 // Policies:
 allow if right("file1");
 
-⏱️ Execution time: 13μs (0 iterations)
-✅ Authorizer check succeeded 🛡️
+⏱️ Execution time: 11μs (0 iterations, 1 steps)
+✅ Authorizer check succeeded 🛡️ (17μs, 0 iterations, 2 steps)
 Matched allow policy: allow if right("file1")
 
-🔎 Running query: data($file) <- right($file)
+🔎 Running query: data($file) <- right($file) (7μs, 1 steps)
 data("file1")
 ```
