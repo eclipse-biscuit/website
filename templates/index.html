@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% block head %}{{<meta title={config.title} description={section.description} />}}{% endblock head %}
+
 {% block content %}
 <main class="container center" data-pagefind-body>
   <section class="hero">

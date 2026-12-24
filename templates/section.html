@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
-{% block description %}{{ section.description }}{% endblock description %}
+{% block head %}{{<meta title={section.title} description={section.description} />}}{% endblock head %}
 
 {% block content %}
 <main class="container narrow"{% block indexed %} data-pagefind-body{% endblock indexed %}>

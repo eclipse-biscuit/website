@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://www.biscuitsec.org"
 
-title = "Biscuit"
+title = "Eclipse Biscuit"
 
 taxonomies = [
   {name = "authors"},

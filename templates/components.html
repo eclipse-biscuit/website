@@ -3,6 +3,21 @@
 </bc-datalog-playground>
 {% endcomponent %}
 
+{% component meta(title, description = "", type = "website", image = "img/social.png", @config, @current_url = none) %}
+<title>{% if title == config.title %}{{ title }}{% else %}{{ title }} | {{ config.title }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+{% if current_url %}
+<link rel="canonical" href="{{ current_url | safe }}">
+<meta property="og:url" content="{{ current_url | safe }}">
+{% endif %}
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:type" content="{{ type }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ get_url(path=image) | safe }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endcomponent %}
+
 {% component post_meta(page) %}
 <p class="meta">Posted {{ page.date | date(format="%B %e, %Y") }}{% if page.taxonomies?.authors %} by {% for author in page.taxonomies.authors %}{% if not loop.first %} and {% endif %}{% set author_page = get_page(path="authors/" ~ author ~ ".md") %}<a href="{{ get_taxonomy_url(kind="authors", term=author) | safe }}">{{ author_page.title }}</a>{% endfor %}{% endif %} · {{ page.reading_time }} min read</p>
 {% endcomponent %}

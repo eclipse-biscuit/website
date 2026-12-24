@@ -48,3 +48,10 @@ work as the datalog component files require being served over HTTP.
 Running `mdbook serve` and opening generated files directly in your browser won't
 work as the datalog component files require being served over HTTP.
 
+## Social media preview image
+
+`static/img/social.png` is rendered from `social-card.html`:
+
+```
+chromium --headless --hide-scrollbars --window-size=1200,630 --screenshot=static/img/social.png "file://$PWD/social-card.html"
+```

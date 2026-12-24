@@ -3,10 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ config.title }}{% endblock title %}</title>
-<meta name="description" content="{% block description %}{% endblock description %}">
-{% if current_url %}<link rel="canonical" href="{{ current_url | safe }}">{% endif %}
-<meta property="og:image" content="/img/thumbnail.png">
+{% block head %}{{<meta title={config.title} />}}{% endblock head %}
 <link rel="icon" href="{{ get_url(path="favicon.ico") | safe }}">
 <link rel="apple-touch-icon" href="{{ get_url(path="apple-touch-icon.png") | safe }}">
 <link rel="stylesheet" href="{{ get_url(path="pagefind/pagefind-component-ui.css") | safe }}">
