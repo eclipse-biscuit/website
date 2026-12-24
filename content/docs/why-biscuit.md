@@ -10,7 +10,6 @@ template = "docs/page.html"
 
 [extra]
 toc = true
-top = false
 +++
 
 Eclipse Biscuit has been created in the context of distributed systems where centralized authorization is not possible. As such, it is particulary suited for microservices architecture, even though it could also be used in more centralized systems.

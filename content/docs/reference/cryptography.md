@@ -11,7 +11,6 @@ template = "docs/page.html"
 [extra]
 lead = "How Eclipse Biscuit uses cryptography for attenuation."
 toc = true
-top = false
 +++
 
 Eclipse Biscuit uses public key cryptography to build its tokens: the private key is

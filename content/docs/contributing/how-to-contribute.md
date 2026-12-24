@@ -11,7 +11,6 @@ template = "docs/page.html"
 [extra]
 lead = "Contribute to Eclipse Biscuit, its specification, implementation and use cases."
 toc = true
-top = false
 +++
 
 👉 Make sure to read the [Code of Conduct](../code-of-conduct/).

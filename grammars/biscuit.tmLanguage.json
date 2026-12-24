@@ -1,0 +1,121 @@
+{
+  "name": "biscuit-datalog",
+  "scopeName": "source.biscuit",
+  "fileTypes": ["bcdl", "biscuit-datalog"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#bytes" },
+    { "include": "#dates" },
+    { "include": "#origin" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#arrows" },
+    { "include": "#variables" },
+    { "include": "#params" },
+    { "include": "#methods" },
+    { "include": "#predicates" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.biscuit", "match": "//.*$" },
+        { "include": "#block-comment" }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.biscuit",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [{ "include": "#block-comment" }]
+    },
+    "strings": {
+      "name": "string.quoted.double.biscuit",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.biscuit", "match": "\\\\\"" }]
+    },
+    "bytes": {
+      "name": "string.other.bytes.biscuit",
+      "match": "\\bhex:(?:[0-9a-f]{2})*"
+    },
+    "dates": {
+      "name": "constant.numeric.date.biscuit",
+      "match": "\\b[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9](?:Z|[+-][0-9]{2}:[0-9]{2})"
+    },
+    "origin": {
+      "patterns": [
+        { "name": "keyword.control.trusting.biscuit", "match": "\\btrusting\\b" },
+        { "name": "constant.language.origin.biscuit", "match": "\\b(?:authority|previous)\\b" },
+        {
+          "match": "\\b(ed25519|secp256r1)(/)((?:[0-9a-f]{2})+)\\b",
+          "captures": {
+            "1": { "name": "storage.type.algorithm.biscuit" },
+            "2": { "name": "punctuation.separator.biscuit" },
+            "3": { "name": "constant.other.public-key.biscuit string.other.public-key.biscuit" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.check.biscuit", "match": "\\b(?:check\\s+if|check\\s+all|reject\\s+if)\\b" },
+        { "name": "keyword.control.policy.biscuit", "match": "\\b(?:allow\\s+if|deny\\s+if)\\b" },
+        { "name": "keyword.control.or.biscuit", "match": "\\bor\\b(?!\\s*\\()" }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "name": "constant.language.boolean.biscuit", "match": "\\b(?:true|false)\\b(?!\\s*\\()" },
+        { "name": "constant.language.null.biscuit", "match": "\\bnull\\b(?!\\s*\\()" }
+      ]
+    },
+    "arrows": {
+      "name": "keyword.operator.arrow.biscuit",
+      "match": "<-|->"
+    },
+    "variables": {
+      "name": "variable.other.biscuit entity.name.variable.biscuit",
+      "match": "\\$[a-zA-Z0-9_:]+"
+    },
+    "params": {
+      "match": "(\\{)((?!(?:true|false|null)\\})[a-zA-Z][a-zA-Z0-9_:]*)(\\})",
+      "captures": {
+        "1": { "name": "punctuation.definition.parameter.begin.biscuit" },
+        "2": { "name": "variable.parameter.biscuit" },
+        "3": { "name": "punctuation.definition.parameter.end.biscuit" }
+      }
+    },
+    "methods": {
+      "match": "(\\.)([a-zA-Z][a-zA-Z0-9_:]*)(?=\\s*\\()",
+      "captures": {
+        "1": { "name": "punctuation.accessor.biscuit" },
+        "2": { "name": "entity.name.function.method.biscuit" }
+      }
+    },
+    "predicates": {
+      "name": "entity.name.function.predicate.biscuit",
+      "match": "\\b[a-zA-Z][a-zA-Z0-9_:]*(?=\\s*\\()"
+    },
+    "numbers": {
+      "name": "constant.numeric.integer.biscuit",
+      "match": "(?<![a-zA-Z0-9_:$])-?[0-9]+\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.biscuit",
+      "match": "===|!==|==|!=|<=|>=|&&|\\|\\||[<>!+\\-*/&|^]"
+    },
+    "punctuation": {
+      "patterns": [
+        { "name": "punctuation.terminator.biscuit", "match": ";" },
+        { "name": "punctuation.separator.biscuit", "match": "[,:]" },
+        { "name": "punctuation.section.parens.biscuit", "match": "[()]" },
+        { "name": "punctuation.section.brackets.biscuit", "match": "[\\[\\]]" },
+        { "name": "punctuation.section.braces.biscuit", "match": "[{}]" }
+      ]
+    }
+  }
+}

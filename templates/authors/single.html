@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block head %}
+{% set author = get_page(path="authors/" ~ term.slug ~ ".md") %}
+{{<meta title={author.title} description={author.description} />}}
+{% endblock head %}
+
+{% block content %}
+{% set author = get_page(path="authors/" ~ term.slug ~ ".md") %}
+<main class="container narrow">
+  <h1>{{ author.title }}</h1>
+  {{ author.content | safe }}
+  {% for page in term.pages %}
+  <article class="card">
+    <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+    {% if page.extra?.lead %}<p class="lead">{{ page.extra.lead | safe }}</p>{% elif page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    {{<post_meta page={page} />}}
+  </article>
+  {% endfor %}
+</main>
+{% endblock content %}
