@@ -4,7 +4,7 @@
 {% block description %}{{ section.description }}{% endblock description %}
 
 {% block content %}
-<main class="container narrow">
+<main class="container narrow"{% block indexed %} data-pagefind-body{% endblock indexed %}>
   <h1>{{ section.title }}</h1>
   {{ section.content | safe }}
   {% block list %}{% endblock list %}
