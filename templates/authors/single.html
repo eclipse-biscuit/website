@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}{% set author = get_page(path="authors/" ~ term.slug ~ ".md") %}{{ author.title }} | {{ config.title }}{% endblock title %}
-{% block description %}{% set author = get_page(path="authors/" ~ term.slug ~ ".md") %}{{ author.description }}{% endblock description %}
+{% block head %}
+{% set author = get_page(path="authors/" ~ term.slug ~ ".md") %}
+{{<meta title={author.title} description={author.description} />}}
+{% endblock head %}
 
 {% block content %}
 {% set author = get_page(path="authors/" ~ term.slug ~ ".md") %}

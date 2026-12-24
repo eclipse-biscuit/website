@@ -1,5 +1,6 @@
 +++
 title = "Eclipse Biscuit"
+description = "Eclipse Biscuit is an authorization token with decentralized verification, offline attenuation and strong security policy enforcement based on a logic language"
 
 
 # The homepage contents

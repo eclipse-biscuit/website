@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
-{% block description %}{{ page.description }}{% endblock description %}
+{% block head %}{{<meta title={page.title} description={page.description} type="article" image={page.extra?.image or "img/social.png"} />}}{% endblock head %}
 
 {% block content %}
 <main class="container narrow" data-pagefind-body>
