@@ -1,5 +1,5 @@
 { pkgs ? import <unstable> {}}: with pkgs;
 
 mkShell {
-  buildInputs = [ zola nodejs ];
+  buildInputs = [ zola nodejs pagefind ];
 }

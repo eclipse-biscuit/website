@@ -10,6 +10,7 @@ The website requires the following tools:
 
 - `npm` for bundling frontend assets
 - `zola` for building the main website
+- `pagefind` for building the search index (`npx pagefind` works too)
 - `mdbook` for building the documentation website
 
 `zola` and `mdbook` can be downloaded from the release pages:
@@ -30,6 +31,9 @@ The website requires the following tools:
 - make sure you've built the frontend bundle
 - run `zola serve`
 - point your browser to the URL displayed in the console output
+
+`zola serve` does not build the search index. To try search, run
+`zola build && pagefind --site public --serve`.
 
 Running `zola build` and opening generated files directly in your browser won't
 work as the datalog component files require being served over HTTP.

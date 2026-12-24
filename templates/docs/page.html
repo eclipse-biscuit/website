@@ -9,7 +9,7 @@
       {{<doc_links section={get_section(path=path)} />}}
     {% endfor %}
   </nav>
-  <main>
+  <main data-pagefind-body>
     <h1>{{ page.title }}</h1>
     {% if page.extra?.lead %}<p class="lead">{{ page.extra.lead | safe }}</p>{% endif %}
     {{ page.content | safe }}

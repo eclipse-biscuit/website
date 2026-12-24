@@ -5,6 +5,15 @@
   --link: #5d2f86;
   --border: #e9ecef;
   --code-bg: #fbf7f0;
+  --pf-text: var(--fg);
+  --pf-text-secondary: var(--muted);
+  --pf-text-muted: var(--muted);
+  --pf-background: var(--bg);
+  --pf-border: var(--border);
+  --pf-hover: var(--code-bg);
+  --pf-mark: var(--fg);
+  --pf-outline-focus: var(--link);
+  --pf-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   color-scheme: light dark;
 }
 
@@ -16,6 +25,9 @@
     --link: #8ed6fb;
     --border: #343a40;
     --code-bg: #1b1f22;
+    --pf-skeleton: #2a2a2a;
+    --pf-skeleton-shine: #333;
+    --pf-scroll-shadow: rgba(255, 255, 255, 0.1);
   }
 }
 
@@ -149,8 +161,11 @@ pre code {
   font-weight: bold;
 }
 
-.github {
+pagefind-modal-trigger {
   margin-left: auto;
+}
+
+.github {
   display: flex;
 }
 
