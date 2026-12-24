@@ -1,0 +1,13 @@
+{% extends "section.html" %}
+
+{% block list %}
+{% for page in section.pages %}
+<a class="card" href="{{ page.permalink | safe }}">{{ page.title }} &rarr;</a>
+{% endfor %}
+{% for path in section.subsections %}
+  {% set subsection = get_section(path=path) %}
+  {% for page in subsection.pages %}
+<a class="card" href="{{ page.permalink | safe }}">{{ page.title }} &rarr;</a>
+  {% endfor %}
+{% endfor %}
+{% endblock list %}

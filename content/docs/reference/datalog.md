@@ -11,7 +11,6 @@ template = "docs/page.html"
 [extra]
 lead = "Eclipse Biscuit uses a dialect of Datalog for its authorization policies."
 toc = true
-top = false
 +++
 
 ## Facts

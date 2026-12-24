@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+
+{% block content %}
+<main class="container narrow">
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+  {% block list %}{% endblock list %}
+</main>
+{% endblock content %}

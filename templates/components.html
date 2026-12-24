@@ -1,20 +1,19 @@
-{% component authorizer() %}
-<div style="text-align:left">
-<bc-authorizer-example code='{{ body | trim(pat="\n") | replace(from="\n", to="&#10;") | safe }}'>
-</bc-authorizer-example>
-</div>
-{% endcomponent %}
-
 {% component datalog() %}
-<div style="text-align:left">
 <bc-datalog-playground code="{{ body | trim(pat="\n") | escape_html | replace(from="\n", to="&#10;") | safe }}">
 </bc-datalog-playground>
-</div>
 {% endcomponent %}
 
-{% component display() %}
-<div style="text-align:left">
-<bc-datalog-editor datalog="{{ body | trim(pat="\n") | escape_html | replace(from="\n", to="&#10;") | safe }}" readonly>
-</bc-datalog-editor>
-</div>
+{% component post_meta(page) %}
+<p class="meta">Posted {{ page.date | date(format="%B %e, %Y") }}{% if page.taxonomies?.authors %} by {% for author in page.taxonomies.authors %}{% if not loop.first %} and {% endif %}{% set author_page = get_page(path="authors/" ~ author ~ ".md") %}<a href="{{ get_taxonomy_url(kind="authors", term=author) | safe }}">{{ author_page.title }}</a>{% endfor %}{% endif %} · {{ page.reading_time }} min read</p>
+{% endcomponent %}
+
+{% component doc_links(section, @current_url) %}
+{% if section.pages %}
+<h3>{{ section.title }}</h3>
+<ul>
+  {% for page in section.pages %}
+  <li><a{% if current_url == page.permalink %} class="active"{% endif %} href="{{ page.permalink | safe }}">{{ page.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
 {% endcomponent %}

@@ -11,7 +11,6 @@ template = "docs/page.html"
 [extra]
 lead = "Community Code of Conduct."
 toc = true
-top = false
 +++
 
 # Community Code of Conduct

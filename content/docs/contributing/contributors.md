@@ -10,7 +10,6 @@ template = "docs/page.html"
 
 [extra]
 toc = true
-top = false
 +++
 
 Eclipse Biscuit is provided as a spec and a series of libraries, all open-source. Some contributions are done on free time, some as part as paid work.

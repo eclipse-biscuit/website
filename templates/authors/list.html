@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Authors | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<main class="container narrow">
+  <h1>Authors</h1>
+  {% for term in terms %}
+  {% set author = get_page(path="authors/" ~ term.slug ~ ".md") %}
+  <article class="card">
+    <h2><a href="{{ term.permalink | safe }}">{{ author.title }}</a></h2>
+    <p>{{ author.description }}</p>
+  </article>
+  {% endfor %}
+</main>
+{% endblock content %}
