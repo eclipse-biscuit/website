@@ -1,0 +1,40 @@
+{% extends "page.html" %}
+
+{% block content %}
+{% set docs = get_section(path="docs/_index.md") %}
+<div class="container docs">
+  <nav class="sidebar">
+    {{<doc_links section={docs} />}}
+    {% for path in docs.subsections %}
+      {{<doc_links section={get_section(path=path)} />}}
+    {% endfor %}
+  </nav>
+  <main data-pagefind-body>
+    <h1>{{ page.title }}</h1>
+    {% if page.extra?.lead %}<p class="lead">{{ page.extra.lead | safe }}</p>{% endif %}
+    {{ page.content | safe }}
+    <nav class="prev-next">
+      {% if page.lower %}<a href="{{ page.lower.permalink | safe }}">&larr; {{ page.lower.title }}</a>{% endif %}
+      {% if page.higher %}<a class="next" href="{{ page.higher.permalink | safe }}">{{ page.higher.title }} &rarr;</a>{% endif %}
+    </nav>
+  </main>
+  {% if page.extra?.toc %}
+  <nav class="toc">
+    <h3>On this page</h3>
+    <ul>
+      {% for h1 in page.toc %}
+      <li><a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+        {% if h1.children %}
+        <ul>
+          {% for h2 in h1.children %}
+          <li><a href="{{ h2.permalink | safe }}">{{ h2.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock content %}

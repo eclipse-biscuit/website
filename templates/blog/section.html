@@ -1,0 +1,17 @@
+{% extends "section.html" %}
+
+{% block indexed %}{% endblock indexed %}
+
+{% block list %}
+{% for page in paginator.pages %}
+<article class="card">
+  <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+  {% if page.extra?.lead %}<p class="lead">{{ page.extra.lead | safe }}</p>{% elif page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+  {{<post_meta page={page} />}}
+</article>
+{% endfor %}
+<nav class="prev-next">
+  {% if paginator.previous %}<a href="{{ paginator.previous | safe }}">&larr; Newer posts</a>{% endif %}
+  {% if paginator.next %}<a class="next" href="{{ paginator.next | safe }}">Older posts &rarr;</a>{% endif %}
+</nav>
+{% endblock list %}

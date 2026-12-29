@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block head %}{{<meta title={page.title} description={page.description} type="article" image={page.extra?.image or "img/social.png"} />}}{% endblock head %}
+
+{% block content %}
+<main class="container narrow" data-pagefind-body>
+  <h1>{{ page.title }}</h1>
+  {% block meta %}{% endblock meta %}
+  {% if page.extra?.lead %}<p class="lead">{{ page.extra.lead | safe }}</p>{% endif %}
+  {{ page.content | safe }}
+</main>
+{% endblock content %}

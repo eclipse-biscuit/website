@@ -83,7 +83,7 @@ Up until now biscuit datalog only had a single collection type: sets. Sets were 
 
 Biscuit 3.3 adds support for arrays, maps, and `null`, thus providing a way to embed arbitrary JSON values in a token.
 
-```biscuit
+```biscuit-datalog
 payload({"key": ["value", true, null, {}]});
 ```
 
@@ -91,7 +91,7 @@ payload({"key": ["value", true, null, {}]});
 
 Arrays and map support `.get()`, so we needed a way to handle missing keys. Since biscuit datalog is untyped, `null` is an okay solution for this. `null` was also the last missing piece for JSON support.
 
-```biscuit
+```biscuit-datalog
 check if [].get(0) == null;
 ```
 
@@ -101,7 +101,7 @@ With this new focus on collection types, we needed a way to express more things 
 
 Arrays, sets and maps support `.any()` and `.all()`, taking a predicate. Closures are not first-class (meaning they cannot be manipulated like regular values), but can however be nested (to work with nested data types). Variable shadowing was not possible until then (since all variables could only be bound in the same scope, with predicates). Variable shadowing is now possible syntactically, but explicitly forbidden by the spec and rejected by implementations.
 
-```biscuit
+```biscuit-datalog
 check if ["a","b","c"].any($x -> $x.starts_with("a"));
 check if [1,2,3,4].all($x -> $x < 10);
 ```
@@ -110,7 +110,7 @@ check if [1,2,3,4].all($x -> $x < 10);
 
 `check if` (and `check all`) allow encoding rules that must match for authorization to success. Biscuit 3.3 adds `reject if`, a way to make authorization fail when a rule matches. This allows expressing something similar to `DENY` statements in AWS policies.
 
-```biscuit
+```biscuit-datalog
 reject if user($user), denylist($denied), $denied.contains($user);
 ```
 
@@ -142,7 +142,7 @@ HashMap::from_iter([(
 
 The function named `in_range` becomes available in datalog expressions.
 
-```biscuit
+```biscuit-datalog
 check if source_ip($source_ip), $source_id.extern::in_range("192.168.0.0/16");
 ```
 

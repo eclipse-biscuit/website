@@ -10,6 +10,7 @@ The website requires the following tools:
 
 - `npm` for bundling frontend assets
 - `zola` for building the main website
+- `pagefind` for building the search index (`npx pagefind` works too)
 - `mdbook` for building the documentation website
 
 `zola` and `mdbook` can be downloaded from the release pages:
@@ -28,11 +29,12 @@ The website requires the following tools:
 ## Preview the main website output
 
 - make sure you've built the frontend bundle
+- make sure you’ve built the search index with
+  `zola build && pagefind --site public --output-path static/pagefind`
 - run `zola serve`
 - point your browser to the URL displayed in the console output
 
-Running `zola build` and opening generated files directly in your browser won't
-work as the datalog component files require being served over HTTP.
+The search bar only appears if the search index is built.
 
 ## Preview the documentation output
 
@@ -44,3 +46,10 @@ work as the datalog component files require being served over HTTP.
 Running `mdbook serve` and opening generated files directly in your browser won't
 work as the datalog component files require being served over HTTP.
 
+## Social media preview image
+
+`static/img/social.png` is rendered from `social-card.html`:
+
+```
+chromium --headless --hide-scrollbars --window-size=1200,630 --screenshot=static/img/social.png "file://$PWD/social-card.html"
+```

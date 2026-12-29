@@ -1,56 +1,41 @@
-{%- import 'macros/head.html' as macros_head -%}
-{% import 'macros/math.html' as macros_math -%}
-{% import 'macros/header.html' as macros_header -%}
-{% import 'macros/footer.html' as macros_footer -%}
-{% import 'macros/javascript.html' as macros_js -%}
-{% import 'macros/page-publish-metadata.html' as macros_publish -%}
-{% import 'macros/section-navigation.html' as macros_section_nav -%}
-{% import 'macros/docs-sidebar.html' as macros_sidebar -%}
-{% import 'macros/docs-edit-page.html' as macros_edit_page -%}
-{% import 'macros/docs-navigation.html' as macros_navigation -%}
-{% import 'macros/docs-toc.html' as macros_toc -%}
 <!DOCTYPE html>
-<html lang="{{ config.extra.language_code | default(value="en-US") }}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="x-ua-compatible" content="ie=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-{{ macros_head::resource() }}
-{{ macros_head::stylesheet() }}
-
-{% block seo %}
-  {% if config.extra.title_separator %}
-    {% set title_separator = " " ~ config.extra.title_separator ~ " " %}
-  {% else %}
-    {% set title_separator = " | " %}
-  {% endif %}
-{% endblock seo %}
-
-{{ macros_head::favicons() }}
-{% block math %}{{ macros_math::math() }}{% endblock math %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% block head %}{{<meta title={config.title} />}}{% endblock head %}
+<link rel="icon" href="{{ get_url(path="favicon.ico") | safe }}">
+<link rel="apple-touch-icon" href="{{ get_url(path="apple-touch-icon.png") | safe }}">
+<link rel="stylesheet" href="{{ get_url(path="pagefind/pagefind-component-ui.css") | safe }}">
+<link rel="stylesheet" href="{{ get_url(path="style.css") | safe }}">
+<link rel="alternate" type="application/atom+xml" title="Biscuit blog" href="{{ get_url(path="blog/atom.xml", trailing_slash=false) | safe }}">
 <script type="module" src="/index.js"></script>
-{% block rss %}
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path="blog/atom.xml", trailing_slash=false) }}">
-{% endblock %}
-
-{% if config.thumbnail %}
-  <meta property="og:image" content="{{config.thumbnail}}" />
-{% else %}
-  <meta property="og:image" content="/img/thumbnail.png" />
-{% endif %}
+<script type="module" src="{{ get_url(path="pagefind/pagefind-component-ui.js") | safe }}"></script>
 </head>
-{% block body %}{% set page_class="home" %}{% endblock body %}
-<body class="{{ page_class }}">
-  {% block header %}
-    {{ macros_header::header(current_section="/") }}
-  {% endblock header %}
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="{{ config.base_url | safe }}">{{ config.title }}</a>
+    <nav>
+      <a href="https://doc.biscuitsec.org">Docs</a>
+      <a href="{{ get_url(path="blog", trailing_slash=true) | safe }}">Blog</a>
+      <a href="{{ get_url(path="docs/tooling", trailing_slash=true) | safe }}">Online tooling</a>
+      <a href="{{ get_url(path="docs/why-biscuit", trailing_slash=true) | safe }}">Learn more</a>
+    </nav>
+    <pagefind-modal-trigger></pagefind-modal-trigger>
+    <a class="github" href="https://github.com/eclipse-biscuit/biscuit" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+  </div>
+</header>
+<pagefind-modal></pagefind-modal>
 
-  {% block content %}{% endblock content %}
+{% block content %}{% endblock content %}
 
-  {% block footer %}
-    {{ macros_footer::footer() }}
-  {% endblock footer %}
-
-  {{ macros_js::javascript() }}  
+<footer class="site-footer">
+  <div class="container">
+    Powered by <a href="https://www.netlify.com/">Netlify</a> and <a href="https://www.getzola.org/">Zola</a>, domain name donated by <a href="https://twitter.com/fimbault">Fabien Imbault</a>
+    · <a rel="me" href="https://hachyderm.io/@biscuitauth">Mastodon</a>
+    · <a href="{{ get_url(path="privacy-policy", trailing_slash=true) | safe }}">Privacy policy</a>
+  </div>
+</footer>
 </body>
 </html>

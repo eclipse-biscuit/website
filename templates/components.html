@@ -1,0 +1,34 @@
+{% component datalog() %}
+<bc-datalog-playground code="{{ body | trim(pat="\n") | escape_html | replace(from="\n", to="&#10;") | safe }}">
+</bc-datalog-playground>
+{% endcomponent %}
+
+{% component meta(title, description = "", type = "website", image = "img/social.png", @config, @current_url = none) %}
+<title>{% if title == config.title %}{{ title }}{% else %}{{ title }} | {{ config.title }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+{% if current_url %}
+<link rel="canonical" href="{{ current_url | safe }}">
+<meta property="og:url" content="{{ current_url | safe }}">
+{% endif %}
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:type" content="{{ type }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ get_url(path=image) | safe }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endcomponent %}
+
+{% component post_meta(page) %}
+<p class="meta">Posted {{ page.date | date(format="%B %e, %Y") }}{% if page.taxonomies?.authors %} by {% for author in page.taxonomies.authors %}{% if not loop.first %} and {% endif %}{% set author_page = get_page(path="authors/" ~ author ~ ".md") %}<a href="{{ get_taxonomy_url(kind="authors", term=author) | safe }}">{{ author_page.title }}</a>{% endfor %}{% endif %} · {{ page.reading_time }} min read</p>
+{% endcomponent %}
+
+{% component doc_links(section, @current_url) %}
+{% if section.pages %}
+<h3>{{ section.title }}</h3>
+<ul>
+  {% for page in section.pages %}
+  <li><a{% if current_url == page.permalink %} class="active"{% endif %} href="{{ page.permalink | safe }}">{{ page.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endcomponent %}

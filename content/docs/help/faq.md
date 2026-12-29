@@ -11,7 +11,6 @@ template = "docs/page.html"
 [extra]
 lead = "Answers to frequently asked questions."
 toc = true
-top = false
 +++
 
 ## What is Eclipse Biscuit?

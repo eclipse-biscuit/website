@@ -11,7 +11,6 @@ template = "docs/page.html"
 [extra]
 lead = "Attenuating a token going through microservices"
 toc = true
-top = false
 +++
 
 In a microservices architecture, a request often does not happen in isolation.

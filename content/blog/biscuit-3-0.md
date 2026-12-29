@@ -82,7 +82,7 @@ check if member("pink-floyd-fans") trusting ed25519/398ad724c0da3756bb8709a85179
 // this block carries a signature that can be verified with the following
 // public key: 398ad724c0da3756bb8709a85179a3ff9c34f8ec08317c3d8f79d75db7eab014
 member("pink-floyd-fans");
-check if time($time), $time < 2022-08-01T00:00;
+check if time($time), $time < 2022-08-01T00:00:00Z;
 
 // verifier policy.
 allow if right("file1", "read");

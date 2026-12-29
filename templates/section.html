@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block head %}{{<meta title={section.title} description={section.description} />}}{% endblock head %}
+
+{% block content %}
+<main class="container narrow"{% block indexed %} data-pagefind-body{% endblock indexed %}>
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+  {% block list %}{% endblock list %}
+</main>
+{% endblock content %}

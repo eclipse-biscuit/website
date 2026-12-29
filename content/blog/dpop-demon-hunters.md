@@ -62,7 +62,7 @@ Public key: ed25519/a58cafdb2d787a6d9385308218fba2431d498a0193ce9e3d2e3149917a37
 
 Here’s an access token:
 
-```biscuit
+```biscuit-datalog
 // any other facts relevant to the access token
 user("clementd");
 
@@ -78,7 +78,7 @@ check all
 
 Here’s the third-party block carrying the actual proof of possession:
 
-```biscuit
+```biscuit-datalog
 dpop:expiration(2025-09-11T00:00:00Z);
 dpop:htm("POST");
 dpop:htu("https://example.org/honmoon");
@@ -88,7 +88,7 @@ Note that the signed block only carries information, but no actual check. This a
 
 Finally, here’s the expected authorizer:
 
-```biscuit
+```biscuit-datalog
 // this is the only part required from the resource server
 htm("POST");
 htu("https://example.org/honmoon");

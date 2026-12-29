@@ -44,7 +44,7 @@ in a concise and readable way.
 
 You can test it right there, in your browser:
 
-{% datalog() %}
+{% <datalog> %}
 // we receive a request to read "admin.txt"
 // The request contains a token with the following content
 user(1234);
@@ -67,7 +67,7 @@ allow if
   resource($res),
   operation($op),
   right($user_id, $res, $op);
-{% end %}
+{% </datalog> %}
 
 While Biscuit has great ambitions for your systems, it can be integrated right
 now without replacing the entire authorization stack: you can use it to carry

@@ -11,7 +11,6 @@ template = "docs/page.html"
 [extra]
 lead = "How to revoke a token"
 toc = true
-top = false
 +++
 
 ## Revocation identifiers

@@ -1,5 +1,6 @@
 +++
 title = "Eclipse Biscuit"
+description = "Eclipse Biscuit is an authorization token with decentralized verification, offline attenuation and strong security policy enforcement based on a logic language"
 
 
 # The homepage contents
@@ -42,8 +43,7 @@ content = 'Eclipse Biscuit is available in Rust, Haskell, Go, Java, JS (node & b
 
 <h2>See it live</h2>
 <p>Test authorization policies in Datalog:</p>
-<div class="text-left">
-{% datalog() %}
+{% <datalog> %}
 // we receive a request to read "admin.doc"
 // The request contains a token with the following content
 user(1234);
@@ -67,28 +67,25 @@ allow if
   operation($op),
   right($user_id, $res, $op);
 
-{% end %}
-</div>
+{% </datalog> %}
 
-<div class="container">
-  <img src="/img/thumbnail.png" style="height:0" />
-  <div class="row justify-content-center text-center">
-      <h2>Meet the team</h2>
-      <p>Eclipse Biscuit is the result of the help of dozens of contributors over the years, patiently refining the specification and implementations. The project is maintained and led by:</p>
-      <div class="col-lg-5">
-        <h2 class="h4">Geoffroy Couprie</h2>
-        <img src="/img/geoffroy.jpg" style="width: 50%; margin-bottom: 10px" />
-        <p>Geoffroy has worked on distributed systems security for over a decade, and is now working at Proton. You will often find him deep in discussions on protocols and cryptography.</p>
-      </div>
-      <div class="col-lg-5">
-        <h2 class="h4">Clément Delafargue</h2>
-        <img src="/img/clement.jpg" style="width: 50%; margin-bottom: 10px" />
-        <p>Clément is a functional programmer working at Datadog. He loves discussing FP, distributed systems, cloud architecture, fancy coffee brewing, and dogs obviously.</p>
-      </div>
-      <div class="col-lg-5">
-        <h2 class="h4">Cédric Corbière</h2>
-        <img src="/img/cedric.jpg" style="width: 50%; margin-bottom: 10px" />
-        <p>Cédric has an extensive experience in working within security-constrained domains, and coffee brewing.</p>
-      </div>
-  </div>
+<h2>Meet the team</h2>
+<p>Eclipse Biscuit is the result of the help of dozens of contributors over the years, patiently refining the specification and implementations. The project is maintained and led by:</p>
+
+<div class="grid">
+<div>
+  <h3>Geoffroy Couprie</h3>
+  <img src="/img/geoffroy.jpg" alt="">
+  <p>Geoffroy has worked on distributed systems security for over a decade, and is now working at Proton. You will often find him deep in discussions on protocols and cryptography.</p>
+</div>
+<div>
+  <h3>Clément Delafargue</h3>
+  <img src="/img/clement.jpg" alt="">
+  <p>Clément is a functional programmer working at Datadog. He loves discussing FP, distributed systems, cloud architecture, fancy coffee brewing, and dogs obviously.</p>
+</div>
+<div>
+  <h3>Cédric Corbière</h3>
+  <img src="/img/cedric.jpg" alt="">
+  <p>Cédric has an extensive experience in working within security-constrained domains, and coffee brewing.</p>
+</div>
 </div>
